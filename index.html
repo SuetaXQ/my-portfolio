@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SUETAXQ — персональное цифровое портфолио. Creative Mind. Digital Vision.">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="color-scheme" content="dark">
+  <title>SUETAXQ — Creative Mind. Digital Vision.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Cursor glow (desktop enhancement) -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-label="Загрузка сайта" role="status">
+    <div class="preloader-inner">
+      <div class="preloader-mark">
+        <svg class="preloader-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="preloader-ring-track" cx="60" cy="60" r="54"></circle>
+          <circle class="preloader-ring-progress" cx="60" cy="60" r="54" id="preloaderProgress"></circle>
+        </svg>
+        <span class="preloader-sig">SQ</span>
+      </div>
+      <div class="preloader-word" aria-hidden="true">
+        <span>S</span><span>U</span><span>E</span><span>T</span><span>A</span><span>X</span><span>Q</span>
+      </div>
+      <p class="preloader-label">Crafting the experience</p>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill" id="preloaderBar"></div>
+      </div>
+      <span class="preloader-percent" id="preloaderPercent">0%</span>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#home" data-magnetic aria-label="SUETAXQ — на главную">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#B6A8FF"/>
+              <stop offset="100%" stop-color="#7DD3FC"/>
+            </linearGradient>
+          </defs>
+          <path d="M8 21 L13 10 L16 17 L19 10 L24 21" stroke="url(#logoGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="11.5" stroke="url(#logoGrad)" stroke-width="0.8" opacity="0.7"/>
+        </svg>
+      </span>
+      <span class="brand-name">suetaxq</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#home" data-nav="home"><span class="nav-link-index">01</span><span class="nav-link-text">Главная</span></a></li>
+        <li><a class="nav-link" href="#about" data-nav="about"><span class="nav-link-index">02</span><span class="nav-link-text">Обо мне</span></a></li>
+        <li><a class="nav-link" href="#skills" data-nav="skills"><span class="nav-link-index">03</span><span class="nav-link-text">Навыки</span></a></li>
+        <li><a class="nav-link" href="#projects" data-nav="projects"><span class="nav-link-index">04</span><span class="nav-link-text">Проекты</span></a></li>
+        <li><a class="nav-link" href="#contact" data-nav="contact"><span class="nav-link-index">05</span><span class="nav-link-text">Контакт</span></a></li>
+      </ul>
+      <div class="nav-cta-wrap">
+        <a class="btn btn-primary btn-small magnetic" href="#contact" data-magnetic>
+          <span class="btn-text">Связаться</span>
+          <span class="btn-glow" aria-hidden="true"></span>
+        </a>
+      </div>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+      <span class="menu-toggle-line"></span>
+      <span class="menu-toggle-line"></span>
+    </button>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
+
+  <main id="mainContent">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero section" id="home" data-section="home">
+      <div class="hero-bg" aria-hidden="true">
+        <canvas class="hero-canvas" id="heroCanvas"></canvas>
+        <div class="hero-gradient hero-gradient-a"></div>
+        <div class="hero-gradient hero-gradient-b"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-noise"></div>
+        <div class="hero-ring hero-ring-1"></div>
+        <div class="hero-ring hero-ring-2"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <p class="hero-eyebrow reveal">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span class="eyebrow-text">Welcome to my digital space</span>
+          </p>
+
+          <h1 class="hero-title" aria-label="SUETAXQ">
+            <span class="hero-title-line">
+              <span class="hero-word" id="heroWord">
+                <span class="char" style="--i:0">S</span><span class="char" style="--i:1">U</span><span class="char" style="--i:2">E</span><span class="char" style="--i:3">T</span><span class="char" style="--i:4">A</span><span class="char" style="--i:5">X</span><span class="char" style="--i:6">Q</span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero-subtitle reveal">
+            <span class="hero-subtitle-text">Creative Mind.</span>
+            <span class="hero-subtitle-text hero-subtitle-accent">Digital Vision.</span>
+          </p>
+
+          <p class="hero-description reveal">
+            Персональное пространство, где идеи превращаются в&nbsp;цифровые впечатления.
+            Минимализм, детали и&nbsp;характер&nbsp;&mdash; в&nbsp;каждом пикселе.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary magnetic" href="#projects" id="heroCta" data-magnetic>
+              <span class="btn-text">Посмотреть мои работы</span>
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </span>
+              <span class="btn-glow" aria-hidden="true"></span>
+            </a>
+            <a class="btn btn-ghost magnetic" href="#about" data-magnetic>
+              <span class="btn-text">Узнать больше</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-aside reveal">
+          <div class="hero-status-card glass-card">
+            <div class="status-dot-wrap">
+              <span class="status-dot"></span>
+              <span class="status-dot-ping"></span>
+            </div>
+            <div class="status-text">
+              <span class="status-label">Статус</span>
+              <span class="status-value">Открыт к новым идеям</span>
+            </div>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label">Фокус</span>
+              <span class="meta-value">Digital Experience</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Подход</span>
+              <span class="meta-value">Детали &amp; эстетика</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-indicator" href="#about" id="scrollIndicator" aria-label="Прокрутить вниз к разделу Обо мне">
+        <span class="scroll-indicator-label">Scroll</span>
+        <span class="scroll-indicator-line">
+          <span class="scroll-indicator-dot"></span>
+        </span>
+      </a>
+
+      <div class="hero-side-text" aria-hidden="true">
+        <span>PORTFOLIO / 2026</span>
+      </div>
+    </section>
+    <!-- ==================== ABOUT ==================== -->
+    <section class="section section-about" id="about" data-section="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading-top reveal">
+            <span class="section-index">01 / 04</span>
+            <span class="section-line" aria-hidden="true"></span>
+            <span class="section-kicker">Знакомство</span>
+          </div>
+          <h2 class="section-title reveal" id="about-heading">
+            <span class="title-line">Обо <span class="text-gradient">мне</span></span>
+          </h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-visual reveal">
+            <div class="about-portrait" id="aboutPortrait">
+              <div class="portrait-frame glass-card">
+                <div class="portrait-glow portrait-glow-a" aria-hidden="true"></div>
+                <div class="portrait-glow portrait-glow-b" aria-hidden="true"></div>
+                <div class="portrait-grid" aria-hidden="true"></div>
+                <div class="portrait-initials" aria-hidden="true">
+                  <span class="portrait-initials-text">SQ</span>
+                </div>
+                <div class="portrait-orbit" aria-hidden="true">
+                  <span class="orbit-dot"></span>
+                </div>
+                <div class="portrait-caption">
+                  <span class="portrait-caption-name">suetaxq</span>
+                  <span class="portrait-caption-role">Digital Creator</span>
+                </div>
+              </div>
+              <div class="portrait-floating portrait-floating-a glass-card">
+                <span class="floating-icon" aria-hidden="true">✦</span>
+                <span class="floating-text">Detail driven</span>
+              </div>
+              <div class="portrait-floating portrait-floating-b glass-card">
+                <span class="floating-icon" aria-hidden="true">◎</span>
+                <span class="floating-text">Creative focus</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content reveal">
+            <p class="about-lead">
+              Я — <span class="text-highlight">suetaxq</span>. Создаю, развиваюсь, экспериментирую и превращаю идеи в цифровые проекты.
+            </p>
+            <p class="about-text">
+              Моя цель — делать нечто большее, чем просто красиво. Я стремлюсь создавать запоминающийся пользовательский опыт, в котором эстетика, смысл и ощущение от взаимодействия работают вместе.
+            </p>
+            <p class="about-text">
+              Для меня цифровой продукт — это не только визуал, но и настроение, ритм, характер. Я ценю чистоту, продуманность и внимание к деталям, которые делают впечатление по-настоящему цельным.
+            </p>
+
+            <div class="about-signature">
+              <div class="signature-mark" aria-hidden="true">
+                <svg viewBox="0 0 220 60" width="220" height="60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 38 C 30 10, 55 10, 60 28 C 65 46, 40 48, 45 34 C 52 16, 85 12, 95 30 C 105 48, 82 50, 90 34 C 100 14, 130 10, 145 26 C 160 42, 140 50, 145 36 C 152 18, 185 18, 205 28" stroke="url(#sigGrad)" stroke-width="2" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="sigGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#B6A8FF"/>
+                      <stop offset="100%" stop-color="#7DD3FC"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <div class="signature-meta">
+                <span class="signature-name">suetaxq</span>
+                <span class="signature-label">personal signature</span>
+              </div>
+            </div>
+
+            <div class="about-pillars">
+              <div class="pillar glass-card">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="7"/></svg>
+                </span>
+                <div class="pillar-body">
+                  <span class="pillar-title">Точность</span>
+                  <span class="pillar-text">Внимание к композиции и деталям</span>
+                </div>
+              </div>
+              <div class="pillar glass-card">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h10M4 12h16M4 17h10"/><circle cx="18" cy="7" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+                </span>
+                <div class="pillar-body">
+                  <span class="pillar-title">Характер</span>
+                  <span class="pillar-text">Визуал с настроением и идеей</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== SKILLS ==================== -->
+    <section class="section section-skills" id="skills" data-section="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-heading section-heading-center">
+          <div class="section-heading-top reveal">
+            <span class="section-index">02 / 04</span>
+            <span class="section-line" aria-hidden="true"></span>
+            <span class="section-kicker">Что я привношу</span>
+          </div>
+          <h2 class="section-title reveal" id="skills-heading">
+            <span class="title-line">Мои <span class="text-gradient">навыки</span></span>
+          </h2>
+          <p class="section-lead reveal">
+            Направления, в которых я соединяю вкус, мышление и внимание к деталям.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Skill 1 -->
+          <article class="skill-card glass-card tilt-card reveal" data-tilt>
+            <div class="skill-card-glow" aria-hidden="true"></div>
+            <div class="skill-card-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.6L2.6 8.8l6.5-.9L12 2z"/>
+                </svg>
+              </div>
+              <span class="skill-number">01</span>
+            </div>
+            <h3 class="skill-title">Creative Design</h3>
+            <p class="skill-text">Эстетика, композиция и визуальные решения, которые создают настроение и запоминаются.</p>
+            <div class="skill-tags">
+              <span class="tag">Aesthetics</span>
+              <span class="tag">Composition</span>
+            </div>
+          </article>
+
+          <!-- Skill 2 -->
+          <article class="skill-card glass-card tilt-card reveal" data-tilt>
+            <div class="skill-card-glow" aria-hidden="true"></div>
+            <div class="skill-card-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+              </div>
+              <span class="skill-number">02</span>
+            </div>
+            <h3 class="skill-title">Digital Projects</h3>
+            <p class="skill-text">Идеи, которые обретают форму в цельных цифровых продуктах и продуманных концепциях.</p>
+            <div class="skill-tags">
+              <span class="tag">Concept</span>
+              <span class="tag">Product</span>
+            </div>
+          </article>
+
+          <!-- Skill 3 -->
+          <article class="skill-card glass-card tilt-card reveal" data-tilt>
+            <div class="skill-card-glow" aria-hidden="true"></div>
+            <div class="skill-card-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                  <line x1="13" y1="4" x2="11" y2="20"/>
+                </svg>
+              </div>
+              <span class="skill-number">03</span>
+            </div>
+            <h3 class="skill-title">Development</h3>
+            <p class="skill-text">Аккуратная реализация, в которой дизайн и логика работают слаженно и естественно.</p>
+            <div class="skill-tags">
+              <span class="tag">Clean code</span>
+              <span class="tag">Logic</span>
+            </div>
+          </article>
+
+          <!-- Skill 4 -->
+          <article class="skill-card glass-card tilt-card reveal" data-tilt>
+            <div class="skill-card-glow" aria-hidden="true"></div>
+            <div class="skill-card-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+                  <circle cx="12" cy="12" r="2.8"/>
+                </svg>
+              </div>
+              <span class="skill-number">04</span>
+            </div>
+            <h3 class="skill-title">Visual Content</h3>
+            <p class="skill-text">Визуальные образы и контент, которые передают атмосферу и усиливают идею.</p>
+            <div class="skill-tags">
+              <span class="tag">Mood</span>
+              <span class="tag">Story</span>
+            </div>
+          </article>
+
+          <!-- Skill 5 -->
+          <article class="skill-card glass-card tilt-card reveal" data-tilt>
+            <div class="skill-card-glow" aria-hidden="true"></div>
+            <div class="skill-card-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-1a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v1"/>
+                  <circle cx="9" cy="7" r="3.2"/>
+                  <path d="M23 21v-1a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <span class="skill-number">05</span>
+            </div>
+            <h3 class="skill-title">Teamwork</h3>
+            <p class="skill-text">Взаимодействие, в котором слышат друг друга и вместе приходят к сильному результату.</p>
+            <div class="skill-tags">
+              <span class="tag">Sync</span>
+              <span class="tag">Support</span>
+            </div>
+          </article>
+
+          <!-- Skill 6 -->
+          <article class="skill-card glass-card tilt-card reveal" data-tilt>
+            <div class="skill-card-glow" aria-hidden="true"></div>
+            <div class="skill-card-top">
+              <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6"/>
+                  <path d="M10 22h4"/>
+                  <path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2v.3h6v-.3c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z"/>
+                </svg>
+              </div>
+              <span class="skill-number">06</span>
+            </div>
+            <h3 class="skill-title">Problem Solving</h3>
+            <p class="skill-text">Поиск ясных и элегантных решений там, где нужна гибкость мысли и спокойный фокус.</p>
+            <div class="skill-tags">
+              <span class="tag">Clarity</span>
+              <span class="tag">Focus</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== PROJECTS ==================== -->
+    <section class="section section-projects" id="projects" data-section="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading-top reveal">
+            <span class="section-index">03 / 04</span>
+            <span class="section-line" aria-hidden="true"></span>
+            <span class="section-kicker">Избранные работы</span>
+          </div>
+          <div class="section-heading-row">
+            <h2 class="section-title reveal" id="projects-heading">
+              <span class="title-line">Мои <span class="text-gradient">проекты</span></span>
+            </h2>
+            <p class="section-lead reveal section-lead-right">
+              Несколько проектов и идей, которые отражают мой вкус, подход и интерес к цифровым продуктам.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card tilt-card reveal" data-tilt data-tilt-max="6">
+            <div class="project-media">
+              <img src="assets/project-1.svg" alt="Neon DLC — неоновые визуалы для Minecraft" class="project-image" loading="lazy" width="1200" height="800">
+              <div class="project-media-overlay" aria-hidden="true"></div>
+              <div class="project-media-top">
+                <span class="project-category">Minecraft Visuals</span>
+                <span class="project-year">2026</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-body-top">
+                <h3 class="project-title">Neon DLC</h3>
+                <p class="project-description">Визуалы для Minecraft с неоновой атмосферой, яркими акцентами и цельным стилем.</p>
+              </div>
+              <div class="project-footer">
+                <span class="project-tag">Visual Pack</span>
+                <button class="project-link magnetic" data-magnetic data-project="neon-dlc" aria-haspopup="dialog" aria-controls="projectModal">
+                  <span class="project-link-text">Подробнее</span>
+                  <span class="project-link-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card tilt-card reveal" data-tilt data-tilt-max="6">
+            <div class="project-media">
+              <img src="assets/project-2.svg" alt="Accessory Picker — программа для выбора аксессуаров для телефона" class="project-image" loading="lazy" width="1200" height="800">
+              <div class="project-media-overlay" aria-hidden="true"></div>
+              <div class="project-media-top">
+                <span class="project-category">Mini App</span>
+                <span class="project-year">2026</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-body-top">
+                <h3 class="project-title">Accessory Picker</h3>
+                <p class="project-description">Программа для выбора аксессуаров для телефона — быстрый и удобный подбор под ваш стиль.</p>
+              </div>
+              <div class="project-footer">
+                <span class="project-tag">Tool / UX</span>
+                <button class="project-link magnetic" data-magnetic data-project="accessory-picker" aria-haspopup="dialog" aria-controls="projectModal">
+                  <span class="project-link-text">Подробнее</span>
+                  <span class="project-link-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card tilt-card reveal" data-tilt data-tilt-max="6">
+            <div class="project-media">
+              <img src="assets/project-3.svg" alt="Скоро — новый проект в разработке" class="project-image" loading="lazy" width="1200" height="800">
+              <div class="project-media-overlay" aria-hidden="true"></div>
+              <div class="project-media-top">
+                <span class="project-category">Coming Soon</span>
+                <span class="project-year">2026-27</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-body-top">
+                <h3 class="project-title">Скоро!</h3>
+                <p class="project-description">Новый проект уже в работе. Здесь скоро появится что-то интересное.</p>
+              </div>
+              <div class="project-footer">
+                <span class="project-tag">In Progress</span>
+                <button class="project-link magnetic" data-magnetic data-project="coming-soon" aria-haspopup="dialog" aria-controls="projectModal">
+                  <span class="project-link-text">Подробнее</span>
+                  <span class="project-link-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="projects-note reveal">
+          <span class="projects-note-mark" aria-hidden="true"></span>
+          Часть проектов находится в разработке — раздел будет обновляться новыми работами.
+        </p>
+      </div>
+    </section>
+
+<!-- ==================== CONTACT ==================== -->
+    <section class="section section-contact" id="contact" data-section="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-intro">
+            <div class="section-heading">
+              <div class="section-heading-top reveal">
+                <span class="section-index">04 / 04</span>
+                <span class="section-line" aria-hidden="true"></span>
+                <span class="section-kicker">Связь</span>
+              </div>
+              <h2 class="section-title reveal" id="contact-heading">
+                <span class="title-line">Let's work</span>
+                <span class="title-line"><span class="text-gradient">together</span></span>
+              </h2>
+            </div>
+            <p class="contact-lead reveal">
+              Есть идея, проект или просто хочется создать что-то красивое? Я открыт к диалогу и новым коллаборациям.
+            </p>
+            <div class="contact-meta reveal">
+              <div class="contact-meta-item">
+                <span class="contact-meta-label">Локация</span>
+                <span class="contact-meta-value">Digital space</span>
+              </div>
+              <div class="contact-meta-item">
+                <span class="contact-meta-label">Формат</span>
+                <span class="contact-meta-value">Проекты &amp; коллаборации</span>
+              </div>
+            </div>
+            <div class="contact-signature reveal" aria-hidden="true">
+              <svg viewBox="0 0 320 80" width="320" height="80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 55 C 35 20, 70 15, 78 38 C 86 61, 52 62, 60 42 C 72 14, 120 10, 135 35 C 150 60, 118 64, 128 40 C 142 10, 195 12, 210 36 C 225 60, 200 64, 208 42 C 220 12, 270 18, 305 35" stroke="url(#sigGrad2)" stroke-width="1.8" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="sigGrad2" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#B6A8FF" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.8"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+
+          <div class="contact-actions reveal">
+            <div class="contact-cards">
+              <a class="contact-card glass-card magnetic" href="https://t.me/suetaxq" target="_blank" rel="noopener noreferrer" data-magnetic data-contact="telegram" aria-label="Написать в Telegram (откроется в новой вкладке)">
+                <div class="contact-card-left">
+                  <span class="contact-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 2L11 13"/>
+                      <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                  </span>
+                  <div class="contact-card-body">
+                    <span class="contact-card-label">Telegram</span>
+                    <span class="contact-card-value">@suetaxq</span>
+                  </div>
+                </div>
+                <span class="contact-card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
+              </a>
+
+              <a class="contact-card glass-card magnetic" href="https://discord.com/users/suetaxq" target="_blank" rel="noopener noreferrer" data-magnetic data-contact="discord" aria-label="Открыть профиль Discord (откроется в новой вкладке)">
+                <div class="contact-card-left">
+                  <span class="contact-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8.5 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM15.5 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                      <path d="M8.5 17c2 .9 5 .9 7 0"/>
+                      <path d="M7 7.5C8.5 6.5 10.2 6 12 6s3.5.5 5 1.5l1.5 6c-.8 1.2-2.2 2.1-3.8 2.6l-.9-1.6c-.6.1-1.2.2-1.8.2s-1.2-.1-1.8-.2l-.9 1.6C8.7 15.6 7.3 14.7 6.5 13.5L7 7.5z"/>
+                    </svg>
+                  </span>
+                  <div class="contact-card-body">
+                    <span class="contact-card-label">Discord</span>
+                    <span class="contact-card-value">suetaxq</span>
+                  </div>
+                </div>
+                <span class="contact-card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
+              </a>
+
+              <a class="contact-card glass-card magnetic" href="mailto:suetaxq@gmail.com" data-magnetic data-contact="email" aria-label="Написать на Email">
+                <div class="contact-card-left">
+                  <span class="contact-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                      <path d="M3 7l9 6 9-6"/>
+                    </svg>
+                  </span>
+                  <div class="contact-card-body">
+                    <span class="contact-card-label">Email</span>
+                    <span class="contact-card-value">suetaxq@gmail.com</span>
+                  </div>
+                </div>
+                <span class="contact-card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
+              </a>
+            </div>
+            <p class="contact-hint"> xq</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">SUETAXQ</span>
+        <p class="footer-tagline">Creative Mind. Digital Vision.</p>
+      </div>
+      <div class="footer-nav" aria-label="Навигация в подвале">
+        <a class="footer-link" href="#home">Главная</a>
+        <a class="footer-link" href="#about">Обо мне</a>
+        <a class="footer-link" href="#skills">Навыки</a>
+        <a class="footer-link" href="#projects">Проекты</a>
+        <a class="footer-link" href="#contact">Контакт</a>
+      </div>
+      <div class="footer-right">
+        <button class="back-to-top magnetic" id="backToTop" data-magnetic aria-label="Вернуться наверх">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">&copy; <span id="footerYear"></span> suetaxq. Сделано с вниманием к деталям.</p>
+      <p class="footer-note">.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT MODAL ==================== -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel glass-card" role="document">
+      <div class="modal-topbar">
+        <span class="modal-kicker">Детали проекта</span>
+        <button class="modal-close magnetic" id="modalClose" data-magnetic aria-label="Закрыть окно">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <div class="modal-media">
+          <img class="modal-image" id="modalImage" src="" alt="" width="1200" height="800">
+        </div>
+        <div class="modal-body">
+          <p class="modal-category" id="modalCategory"></p>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-description" id="modalDescription"></p>
+          <div class="modal-meta">
+            <div class="modal-meta-item">
+              <span class="modal-meta-label">Категория</span>
+              <span class="modal-meta-value" id="modalMetaCategory"></span>
+            </div>
+            <div class="modal-meta-item">
+              <span class="modal-meta-label">Формат</span>
+              <span class="modal-meta-value" id="modalMetaFormat"></span>
+            </div>
+            <div class="modal-meta-item">
+              <span class="modal-meta-label">Статус</span>
+              <span class="modal-meta-value">Демо-концепт</span>
+            </div>
+          </div>
+          <p class="modal-note">Это демонстрационный проект. Замените описание, изображение и ссылку на свой реальный кейс.</p>
+          <div class="modal-actions">
+            <a class="btn btn-primary magnetic" id="modalLink" href="#contact" data-magnetic>
+              <span class="btn-text">Обсудить похожий проект</span>
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+              <span class="btn-glow" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
